@@ -1,14 +1,17 @@
 "use client";
 
-import { Suspense, useState, useEffect, useMemo } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useState, useEffect, useMemo } from "react";
+import { useRouter } from "next/navigation";
 import type { WatchItem } from "../types/watch";
 
-function SellPageContent() {
+export default function SellPage() {
   const router = useRouter();
-  const searchParams = useSearchParams();
+  const [editId, setEditId] = useState<string | null>(null);
 
-  const editId = searchParams.get("id");
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setEditId(params.get("id"));
+  }, []);
 
   const yearOptions = Array.from(
     { length: new Date().getFullYear() - 1950 + 1 },
@@ -89,15 +92,15 @@ function SellPageContent() {
   ];
 
   const vacheronModelLineOptions = [
-  "오버시즈",
-  "패트리모니",
-  "트래디셔널",
-  "피프티식스",
-  "히스토릭",
-  "기타",
-];
+    "오버시즈",
+    "패트리모니",
+    "트래디셔널",
+    "피프티식스",
+    "히스토릭",
+    "기타",
+  ];
 
-const hublotModelLineOptions = [
+  const hublotModelLineOptions = [
     "빅뱅",
     "클래식 퓨전",
     "스피릿 오브 빅뱅",
@@ -107,98 +110,98 @@ const hublotModelLineOptions = [
   ];
 
   const tagHeuerModelLineOptions = [
-  "카레라",
-  "모나코",
-  "아쿠아레이서",
-  "포뮬러1",
-  "링크",
-  "기타",
-];
+    "카레라",
+    "모나코",
+    "아쿠아레이서",
+    "포뮬러1",
+    "링크",
+    "기타",
+  ];
 
-const aLangeSohneModelLineOptions = [
-  "랑에1",
-  "1815",
-  "작소니아",
-  "오디세우스",
-  "리틀 랑에1",
-  "기타",
-];
+  const aLangeSohneModelLineOptions = [
+    "랑에1",
+    "1815",
+    "작소니아",
+    "오디세우스",
+    "리틀 랑에1",
+    "기타",
+  ];
 
-const breguetModelLineOptions = [
-  "클래식",
-  "마린",
-  "트래디션",
-  "헤리티지",
-  "타입XX",
-  "레인 드 네이플",
-  "기타",
-];
+  const breguetModelLineOptions = [
+    "클래식",
+    "마린",
+    "트래디션",
+    "헤리티지",
+    "타입XX",
+    "레인 드 네이플",
+    "기타",
+  ];
 
-const blancpainModelLineOptions = [
-  "피프티 패덤즈",
-  "빌레레",
-  "에어커맨드",
-  "레이디버드",
-  "기타",
-];
+  const blancpainModelLineOptions = [
+    "피프티 패덤즈",
+    "빌레레",
+    "에어커맨드",
+    "레이디버드",
+    "기타",
+  ];
 
-const tudorModelLineOptions = [
-  "블랙베이",
-  "펠라고스",
-  "로열",
-  "1926",
-  "레인저",
-  "기타",
-];
+  const tudorModelLineOptions = [
+    "블랙베이",
+    "펠라고스",
+    "로열",
+    "1926",
+    "레인저",
+    "기타",
+  ];
 
-const grandSeikoModelLineOptions = [
-  "헤리티지",
-  "에볼루션9",
-  "스포츠",
-  "엘레강스",
-  "마스터피스",
-  "기타",
-];
+  const grandSeikoModelLineOptions = [
+    "헤리티지",
+    "에볼루션9",
+    "스포츠",
+    "엘레강스",
+    "마스터피스",
+    "기타",
+  ];
 
-const seikoModelLineOptions = [
-  "프로스펙스",
-  "프레사지",
-  "아스트론",
-  "킹세이코",
-  "5 스포츠",
-  "기타",
-];
+  const seikoModelLineOptions = [
+    "프로스펙스",
+    "프레사지",
+    "아스트론",
+    "킹세이코",
+    "5 스포츠",
+    "기타",
+  ];
 
-const orisModelLineOptions = [
-  "아퀴스",
-  "빅크라운",
-  "다이버스 식스티파이브",
-  "프로파일럿",
-  "아뜰리에",
-  "기타",
-];
+  const orisModelLineOptions = [
+    "아퀴스",
+    "빅크라운",
+    "다이버스 식스티파이브",
+    "프로파일럿",
+    "아뜰리에",
+    "기타",
+  ];
 
-const longinesModelLineOptions = [
-  "마스터 컬렉션",
-  "하이드로콘퀘스트",
-  "스피릿",
-  "돌체비타",
-  "레전드 다이버",
-  "기타",
-];
+  const longinesModelLineOptions = [
+    "마스터 컬렉션",
+    "하이드로콘퀘스트",
+    "스피릿",
+    "돌체비타",
+    "레전드 다이버",
+    "기타",
+  ];
 
-const casioModelLineOptions = [
-  "지샥",
-  "오셔너스",
-  "에디피스",
-  "프로트렉",
-  "빈티지",
-  "기타",
-];
+  const casioModelLineOptions = [
+    "지샥",
+    "오셔너스",
+    "에디피스",
+    "프로트렉",
+    "빈티지",
+    "기타",
+  ];
 
-const etcModelLineOptions = [
-  "기타",
-];
+  const etcModelLineOptions = [
+    "기타",
+  ];
 
   const [brand, setBrand] = useState("ROLEX");
   const [title, setTitle] = useState("");
@@ -222,39 +225,39 @@ const etcModelLineOptions = [
   const isIwc = brand === "IWC";
   const isBreitling = brand === "BREITLING";
   const isVacheron = brand === "VACHERON CONSTANTIN";
-    const isHublot = brand === "HUBLOT";
-    const isTagHeuer = brand === "TAG HEUER";
-    const isALangeSohne = brand === "A. LANGE & SOHNE";
-const isBreguet = brand === "BREGUET";
-const isBlancpain = brand === "BLANCPAIN";
-const isTudor = brand === "TUDOR";
-const isGrandSeiko = brand === "GRAND SEIKO";
-const isSeiko = brand === "SEIKO";
-const isOris = brand === "ORIS";
-const isLongines = brand === "LONGINES";
-const isCasio = brand === "CASIO";
-const isEtc = brand === "기타브랜드";
+  const isHublot = brand === "HUBLOT";
+  const isTagHeuer = brand === "TAG HEUER";
+  const isALangeSohne = brand === "A. LANGE & SOHNE";
+  const isBreguet = brand === "BREGUET";
+  const isBlancpain = brand === "BLANCPAIN";
+  const isTudor = brand === "TUDOR";
+  const isGrandSeiko = brand === "GRAND SEIKO";
+  const isSeiko = brand === "SEIKO";
+  const isOris = brand === "ORIS";
+  const isLongines = brand === "LONGINES";
+  const isCasio = brand === "CASIO";
+  const isEtc = brand === "기타브랜드";
 
-    const hideBezelBandIndex =
-  isAudemarsPiguet ||
-  isPatekPhilippe ||
-  isCartier ||
-  isOmega ||
-  isIwc ||
-  isBreitling ||
-  isVacheron ||
-  isHublot ||
-  isTagHeuer ||
-  isALangeSohne ||
-  isBreguet ||
-  isBlancpain ||
-  isTudor ||
-  isGrandSeiko ||
-  isSeiko ||
-  isOris ||
-  isLongines ||
-isCasio ||
-isEtc;
+  const hideBezelBandIndex =
+    isAudemarsPiguet ||
+    isPatekPhilippe ||
+    isCartier ||
+    isOmega ||
+    isIwc ||
+    isBreitling ||
+    isVacheron ||
+    isHublot ||
+    isTagHeuer ||
+    isALangeSohne ||
+    isBreguet ||
+    isBlancpain ||
+    isTudor ||
+    isGrandSeiko ||
+    isSeiko ||
+    isOris ||
+    isLongines ||
+    isCasio ||
+    isEtc;
 
   const modelLineOptions = useMemo(() => {
     if (brand === "AUDEMARS PIGUET") {
@@ -282,48 +285,48 @@ isEtc;
     }
 
     if (brand === "VACHERON CONSTANTIN") {
-  return vacheronModelLineOptions;
-}
+      return vacheronModelLineOptions;
+    }
 
     if (brand === "HUBLOT") {
       return hublotModelLineOptions;
     }
 
     if (brand === "TAG HEUER") {
-  return tagHeuerModelLineOptions;
-}
+      return tagHeuerModelLineOptions;
+    }
 
-if (brand === "A. LANGE & SOHNE") {
-  return aLangeSohneModelLineOptions;
-}
-if (brand === "BREGUET") {
-  return breguetModelLineOptions;
-}
-if (brand === "BLANCPAIN") {
-  return blancpainModelLineOptions;
-}
-if (brand === "TUDOR") {
-  return tudorModelLineOptions;
-}
-if (brand === "GRAND SEIKO") {
-  return grandSeikoModelLineOptions;
-}
-if (brand === "SEIKO") {
-  return seikoModelLineOptions;
-}
-if (brand === "ORIS") {
-  return orisModelLineOptions;
-}
-if (brand === "LONGINES") {
-  return longinesModelLineOptions;
-}
-if (brand === "CASIO") {
-  return casioModelLineOptions;
-}
+    if (brand === "A. LANGE & SOHNE") {
+      return aLangeSohneModelLineOptions;
+    }
+    if (brand === "BREGUET") {
+      return breguetModelLineOptions;
+    }
+    if (brand === "BLANCPAIN") {
+      return blancpainModelLineOptions;
+    }
+    if (brand === "TUDOR") {
+      return tudorModelLineOptions;
+    }
+    if (brand === "GRAND SEIKO") {
+      return grandSeikoModelLineOptions;
+    }
+    if (brand === "SEIKO") {
+      return seikoModelLineOptions;
+    }
+    if (brand === "ORIS") {
+      return orisModelLineOptions;
+    }
+    if (brand === "LONGINES") {
+      return longinesModelLineOptions;
+    }
+    if (brand === "CASIO") {
+      return casioModelLineOptions;
+    }
 
-if (brand === "기타브랜드") {
-  return etcModelLineOptions;
-}
+    if (brand === "기타브랜드") {
+      return etcModelLineOptions;
+    }
 
     return rolexModelLineOptions;
   }, [brand]);
@@ -406,17 +409,17 @@ if (brand === "기타브랜드") {
     }
 
     if (brand === "VACHERON CONSTANTIN") {
-  return [
-    "블랙 (검판)",
-    "화이트 (흰판)",
-    "실버",
-    "블루 (청판)",
-    "그린 (녹판)",
-    "브라운",
-    "그레이",
-    "기타",
-  ];
-}
+      return [
+        "블랙 (검판)",
+        "화이트 (흰판)",
+        "실버",
+        "블루 (청판)",
+        "그린 (녹판)",
+        "브라운",
+        "그레이",
+        "기타",
+      ];
+    }
 
     if (brand === "HUBLOT") {
       return [
@@ -433,132 +436,132 @@ if (brand === "기타브랜드") {
     }
 
     if (brand === "TAG HEUER") {
-  return [
-    "블랙 (검판)",
-    "화이트 (흰판)",
-    "실버",
-    "블루 (청판)",
-    "그린 (녹판)",
-    "레드",
-    "기타",
-  ];
-}
+      return [
+        "블랙 (검판)",
+        "화이트 (흰판)",
+        "실버",
+        "블루 (청판)",
+        "그린 (녹판)",
+        "레드",
+        "기타",
+      ];
+    }
 
-if (brand === "A. LANGE & SOHNE") {
-  return [
-    "실버",
-    "블랙 (검판)",
-    "화이트 (흰판)",
-    "블루 (청판)",
-    "그레이",
-    "기타",
-  ];
-}
+    if (brand === "A. LANGE & SOHNE") {
+      return [
+        "실버",
+        "블랙 (검판)",
+        "화이트 (흰판)",
+        "블루 (청판)",
+        "그레이",
+        "기타",
+      ];
+    }
 
-if (brand === "BREGUET") {
-  return [
-    "실버",
-    "블랙 (검판)",
-    "화이트 (흰판)",
-    "블루 (청판)",
-    "샴페인",
-    "기타",
-  ];
-}
+    if (brand === "BREGUET") {
+      return [
+        "실버",
+        "블랙 (검판)",
+        "화이트 (흰판)",
+        "블루 (청판)",
+        "샴페인",
+        "기타",
+      ];
+    }
 
-if (brand === "BLANCPAIN") {
-  return [
-    "블랙 (검판)",
-    "블루 (청판)",
-    "화이트 (흰판)",
-    "그린 (녹판)",
-    "그레이",
-    "기타",
-  ];
-}
+    if (brand === "BLANCPAIN") {
+      return [
+        "블랙 (검판)",
+        "블루 (청판)",
+        "화이트 (흰판)",
+        "그린 (녹판)",
+        "그레이",
+        "기타",
+      ];
+    }
 
-if (brand === "TUDOR") {
-  return [
-    "블랙 (검판)",
-    "블루 (청판)",
-    "화이트 (흰판)",
-    "실버",
-    "그린 (녹판)",
-    "기타",
-  ];
-}
+    if (brand === "TUDOR") {
+      return [
+        "블랙 (검판)",
+        "블루 (청판)",
+        "화이트 (흰판)",
+        "실버",
+        "그린 (녹판)",
+        "기타",
+      ];
+    }
 
-if (brand === "GRAND SEIKO") {
-  return [
-    "화이트 (흰판)",
-    "블랙 (검판)",
-    "실버",
-    "블루 (청판)",
-    "그린 (녹판)",
-    "핑크",
-    "기타",
-  ];
-}
+    if (brand === "GRAND SEIKO") {
+      return [
+        "화이트 (흰판)",
+        "블랙 (검판)",
+        "실버",
+        "블루 (청판)",
+        "그린 (녹판)",
+        "핑크",
+        "기타",
+      ];
+    }
 
-if (brand === "SEIKO") {
-  return [
-    "블랙 (검판)",
-    "블루 (청판)",
-    "화이트 (흰판)",
-    "실버",
-    "그린 (녹판)",
-    "오렌지",
-    "기타",
-  ];
-}
+    if (brand === "SEIKO") {
+      return [
+        "블랙 (검판)",
+        "블루 (청판)",
+        "화이트 (흰판)",
+        "실버",
+        "그린 (녹판)",
+        "오렌지",
+        "기타",
+      ];
+    }
 
-if (brand === "ORIS") {
-  return [
-    "블랙 (검판)",
-    "블루 (청판)",
-    "그린 (녹판)",
-    "화이트 (흰판)",
-    "그레이",
-    "기타",
-  ];
-}
+    if (brand === "ORIS") {
+      return [
+        "블랙 (검판)",
+        "블루 (청판)",
+        "그린 (녹판)",
+        "화이트 (흰판)",
+        "그레이",
+        "기타",
+      ];
+    }
 
-if (brand === "LONGINES") {
-  return [
-    "블랙 (검판)",
-    "블루 (청판)",
-    "화이트 (흰판)",
-    "실버",
-    "그린 (녹판)",
-    "브라운",
-    "기타",
-  ];
-}
+    if (brand === "LONGINES") {
+      return [
+        "블랙 (검판)",
+        "블루 (청판)",
+        "화이트 (흰판)",
+        "실버",
+        "그린 (녹판)",
+        "브라운",
+        "기타",
+      ];
+    }
 
-if (brand === "CASIO") {
-  return [
-    "블랙 (검판)",
-    "실버",
-    "블루 (청판)",
-    "그린 (녹판)",
-    "화이트 (흰판)",
-    "레드",
-    "기타",
-  ];
-}
+    if (brand === "CASIO") {
+      return [
+        "블랙 (검판)",
+        "실버",
+        "블루 (청판)",
+        "그린 (녹판)",
+        "화이트 (흰판)",
+        "레드",
+        "기타",
+      ];
+    }
 
-if (brand === "기타브랜드") {
-  return [
-    "블랙 (검판)",
-    "화이트 (흰판)",
-    "실버",
-    "블루 (청판)",
-    "그린 (녹판)",
-    "브라운",
-    "그레이",
-    "기타",
-  ];
-}
+    if (brand === "기타브랜드") {
+      return [
+        "블랙 (검판)",
+        "화이트 (흰판)",
+        "실버",
+        "블루 (청판)",
+        "그린 (녹판)",
+        "브라운",
+        "그레이",
+        "기타",
+      ];
+    }
 
     return [
       "블랙 (검판)",
@@ -757,18 +760,18 @@ if (brand === "기타브랜드") {
             <option value="IWC">IWC</option>
             <option value="BREITLING">BREITLING</option>
             <option value="VACHERON CONSTANTIN">VACHERON CONSTANTIN</option>
-                        <option value="HUBLOT">HUBLOT</option>
-                        <option value="TAG HEUER">TAG HEUER</option>
-                        <option value="A. LANGE & SOHNE">A. LANGE & SOHNE</option>
-<option value="BREGUET">BREGUET</option>
-<option value="BLANCPAIN">BLANCPAIN</option>
-<option value="TUDOR">TUDOR</option>
-<option value="GRAND SEIKO">GRAND SEIKO</option>
-<option value="SEIKO">SEIKO</option>
-<option value="ORIS">ORIS</option>
-<option value="LONGINES">LONGINES</option>
-<option value="CASIO">CASIO</option>
-<option value="기타브랜드">기타브랜드</option>
+            <option value="HUBLOT">HUBLOT</option>
+            <option value="TAG HEUER">TAG HEUER</option>
+            <option value="A. LANGE & SOHNE">A. LANGE & SOHNE</option>
+            <option value="BREGUET">BREGUET</option>
+            <option value="BLANCPAIN">BLANCPAIN</option>
+            <option value="TUDOR">TUDOR</option>
+            <option value="GRAND SEIKO">GRAND SEIKO</option>
+            <option value="SEIKO">SEIKO</option>
+            <option value="ORIS">ORIS</option>
+            <option value="LONGINES">LONGINES</option>
+            <option value="CASIO">CASIO</option>
+            <option value="기타브랜드">기타브랜드</option>
           </select>
         </div>
 
@@ -801,37 +804,34 @@ if (brand === "기타브랜드") {
                 : brand === "IWC"
                 ? "예: IW329303, 빅파일럿, 포르투기저"
                 : brand === "BREITLING"
-            
                 ? "예: AB0134101B1A1, 내비타이머, 크로노맷"
-                                : brand === "VACHERON CONSTANTIN"
+                : brand === "VACHERON CONSTANTIN"
                 ? "예: 4500V, 오버시즈, 패트리모니"
                 : brand === "HUBLOT"
                 ? "예: 301.SX.130.RX, 빅뱅, 클래식 퓨전"
                 : brand === "TAG HEUER"
-? "예: CBN2010, 카레라, 모나코"
-: brand === "A. LANGE & SOHNE"
-? "예: 101.032, 랑에1, 작소니아"
-: brand === "BREGUET"
-? "예: 5177BB, 클래식, 마린"
-: brand === "BLANCPAIN"
-? "예: 5015-1130, 피프티 패덤즈, 빌레레"
-: brand === "TUDOR"
-? "예: M79030N, 블랙베이, 펠라고스"
-: brand === "GRAND SEIKO"
-? "예: SBGA211, 헤리티지, 스노우플레이크"
-: brand === "SEIKO"
-? "예: SPB143, 프로스펙스, 프레사지"
-: brand === "ORIS"
-? "예: 01 733 7730 4135, 아퀴스, 빅크라운"
-: brand === "LONGINES"
-? "예: L2.793.4.78.3, 마스터 컬렉션, 스피릿"
-: brand === "CASIO"
-? "예: GW-M5610, 지샥, 오셔너스"
-: brand === "기타브랜드"
-? "예: 브랜드명 자유입력, 모델명 자유입력"
-: "예: 116233"
-                
-                
+                ? "예: CBN2010, 카레라, 모나코"
+                : brand === "A. LANGE & SOHNE"
+                ? "예: 101.032, 랑에1, 작소니아"
+                : brand === "BREGUET"
+                ? "예: 5177BB, 클래식, 마린"
+                : brand === "BLANCPAIN"
+                ? "예: 5015-1130, 피프티 패덤즈, 빌레레"
+                : brand === "TUDOR"
+                ? "예: M79030N, 블랙베이, 펠라고스"
+                : brand === "GRAND SEIKO"
+                ? "예: SBGA211, 헤리티지, 스노우플레이크"
+                : brand === "SEIKO"
+                ? "예: SPB143, 프로스펙스, 프레사지"
+                : brand === "ORIS"
+                ? "예: 01 733 7730 4135, 아퀴스, 빅크라운"
+                : brand === "LONGINES"
+                ? "예: L2.793.4.78.3, 마스터 컬렉션, 스피릿"
+                : brand === "CASIO"
+                ? "예: GW-M5610, 지샥, 오셔너스"
+                : brand === "기타브랜드"
+                ? "예: 브랜드명 자유입력, 모델명 자유입력"
+                : "예: 116233"
             }
           />
         </div>
@@ -996,12 +996,5 @@ if (brand === "기타브랜드") {
         </button>
       </div>
     </main>
-  );
-}
-export default function SellPage() {
-  return (
-    <Suspense fallback={<div className="min-h-screen bg-black" />}>
-      <SellPageContent />
-    </Suspense>
   );
 }
