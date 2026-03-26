@@ -998,3 +998,10 @@ if (brand === "기타브랜드") {
     </main>
   );
 }
+export default function SellPage() {
+  return (
+    <Suspense fallback={<div className="min-h-screen bg-black" />}>
+      <SellPageContent />
+    </Suspense>
+  );
+}
