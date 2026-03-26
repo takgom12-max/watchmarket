@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
+import { Suspense, useState, useEffect, useMemo } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { WatchItem } from "../types/watch";
 
-export default function SellPage() {
+function SellPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
 
