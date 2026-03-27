@@ -5,7 +5,7 @@ export type CommunityPost = {
   content: string;
   date: string;
   views: number;
-  likes: number;
+  likes?: number;
   image?: string;
   isNotice?: boolean;
 };
@@ -20,6 +20,7 @@ export const defaultCommunityPosts: CommunityPost[] = [
     content: "데이저스트 구매 고민 중인데 어떤 조합이 가장 무난한지 궁금합니다.",
     date: "03-27",
     views: 12,
+    likes: 0,
   },
   {
     id: 2,
@@ -28,6 +29,7 @@ export const defaultCommunityPosts: CommunityPost[] = [
     content: "최근 흑콤 시세가 어느 정도인지 아시는 분 계신가요?",
     date: "03-27",
     views: 24,
+    likes: 0,
   },
   {
     id: 3,
@@ -36,6 +38,7 @@ export const defaultCommunityPosts: CommunityPost[] = [
     content: "실사용 기준으로 착용감이 궁금합니다.",
     date: "03-27",
     views: 36,
+    likes: 0,
   },
   {
     id: 4,
@@ -44,6 +47,7 @@ export const defaultCommunityPosts: CommunityPost[] = [
     content: "실착 만족도 기준으로 어떤 사이즈가 더 좋은지 궁금합니다.",
     date: "03-27",
     views: 48,
+    likes: 0,
   },
   {
     id: 5,
@@ -52,6 +56,7 @@ export const defaultCommunityPosts: CommunityPost[] = [
     content: "입문용으로 블랙베이 괜찮을까요?",
     date: "03-27",
     views: 60,
+    likes: 0,
   },
 ];
 
