@@ -47,7 +47,7 @@ export default function CommunityDetailPage() {
 
     if (index === -1) return;
 
-    list[index].likes += 1;
+    list[index].likes = (list[index].likes ?? 0) + 1;
 
     localStorage.setItem(COMMUNITY_STORAGE_KEY, JSON.stringify(list));
     setPost({ ...list[index] });
@@ -65,7 +65,7 @@ export default function CommunityDetailPage() {
         </div>
 
         <div className="mb-4 text-sm text-white/50">
-          조회수 {post.views} · 추천 {post.likes}
+          조회수 {post.views} · 추천 {post.likes ?? 0}
         </div>
 
         <button
